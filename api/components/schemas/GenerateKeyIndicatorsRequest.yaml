@@ -1,17 +1,15 @@
-description: >
+description: |
   Данные, необходимые для генерации отчета.
 
-
-  В запросе обязательно должен быть либо `businessId`, либо `campaignId`, но не
-  оба сразу.
+  В запросе обязательно должен быть либо `businessId`, либо `campaignId`, но не оба сразу.
 type: object
 required:
   - detalizationLevel
 properties:
   businessId:
-    $ref: ./BusinessId.yaml
+    $ref: ./AuthorizationBusinessId.yaml
   campaignId:
-    $ref: ./CampaignId.yaml
+    $ref: ./AuthorizationCampaignId.yaml
   detalizationLevel:
     description: За какой период нужна детализация.
     $ref: ./KeyIndicatorsReportDetalizationLevelType.yaml
