@@ -35,43 +35,34 @@ post:
           $ref: ../components/schemas/CreateSizeTablesRequest.yaml
   responses:
     '200':
-      description: >
+      description: |
         Результаты создания таблиц в порядке запроса.
 
-
-        Если хотя бы одну таблицу не удалось создать, поле `status` принимает
-        значение `ERROR`.
-
+        Если хотя бы одну таблицу не удалось создать, поле `status` принимает значение `ERROR`.
         Остальные таблицы при этом обрабатываются и сохраняются.
       content:
         application/json:
           schema:
             $ref: ../components/schemas/CreateSizeTablesResponse.yaml
     '400':
-      description: >
-        Запрос содержит неправильные данные, ни одна таблица не создается.
-        [Подробнее об ошибке](../../concepts/error-codes.md#400)
-
+      description: |
+        Запрос содержит неправильные данные, ни одна таблица не создается. [Подробнее об ошибке](../../concepts/error-codes.md#400)
 
         Коды ошибок:
 
-
-        * `BAD_REQUEST` — запрос не соответствует описанию метода: например,
-        превышено количество таблиц, строк или ячеек.
-
-        * `UNKNOWN_SIZE_PARAMETER` — у одной из таблиц `sizeParameterId` не из
-        списка допустимых значений.
+        * `BAD_REQUEST` — запрос не соответствует описанию метода: например, превышено количество таблиц, строк или ячеек.
+        * `UNKNOWN_SIZE_PARAMETER` — у одной из таблиц `sizeParameterId` не из списка допустимых значений.
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/ApiClientDataErrorResponse.yaml
+            $ref: ../components/schemas/ApiTypedClientDataErrorResponse.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

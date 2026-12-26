@@ -29,26 +29,16 @@ post:
     shutdown-date: '2027-04-05'
   operationId: getCategoriesMaxSaleQuantum
   summary: Лимит на установку кванта продажи и минимального количества товаров в заказе
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/getCategoriesMaxSaleQuantum.md) %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/getCategoriesMaxSaleQuantum.md) %}
 
+    Возвращает лимит на установку [кванта](*quantum) и минимального количества товаров в заказе, которые вы можете задать для товаров указанных категорий.
 
-    Возвращает лимит на установку [кванта](*quantum) и минимального количества
-    товаров в заказе, которые вы можете задать для товаров указанных категорий.
+    Если вы передадите значение кванта или минимального количества товаров выше установленного Маркетом ограничения, товар будет скрыт с витрины.
 
+    Подробнее о том, как продавать товары по несколько штук, читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/assortment/fields/quantum).
 
-    Если вы передадите значение кванта или минимального количества товаров выше
-    установленного Маркетом ограничения, товар будет скрыт с витрины.
-
-
-    Подробнее о том, как продавать товары по несколько штук, читайте [в Справке
-    Маркета для
-    продавцов](https://yandex.ru/support2/marketplace/ru/assortment/fields/quantum).
-
-
-    {% include notitle
-    [limit](../../_auto/method_limits/getCategoriesMaxSaleQuantum.md) %}
+    {% include notitle [limit](../../_auto/method_limits/getCategoriesMaxSaleQuantum.md) %}
   requestBody:
     required: true
     content:
@@ -63,14 +53,14 @@ post:
           schema:
             $ref: ../components/schemas/GetCategoriesMaxSaleQuantumResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

@@ -21,23 +21,16 @@ post:
     - seller
   operationId: getOrderUpdateOptions
   summary: Получение временных интервалов для изменения заказа
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/getOrderUpdateOptions.md) %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/getOrderUpdateOptions.md) %}
 
-
-    Возвращает список доступных интервалов для изменения даты и времени
-    курьерской доставки.
-
+    Возвращает список доступных интервалов для изменения даты и времени курьерской доставки.
 
     **Пошаговые инструкции**
 
-
     * [Изменить заказ](../../step-by-step/laas-order.md#change)
 
-
-    {% include notitle
-    [limit](../../_auto/method_limits/getOrderUpdateOptions.md) %}
+    {% include notitle [limit](../../_auto/method_limits/getOrderUpdateOptions.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
   requestBody:
@@ -54,12 +47,12 @@ post:
           schema:
             $ref: ../components/schemas/GetOrderUpdateOptionsResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml
