@@ -22,24 +22,16 @@ post:
       period-duration: 1
   operationId: getSupplyRequests
   summary: Получение информации о заявках на поставку, вывоз и утилизацию
-  description: >
-    {% include notitle [access](../../_auto/method_scopes/getSupplyRequests.md)
-    %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/getSupplyRequests.md) %}
 
-
-    По указанным фильтрам возвращает заявки на поставку, вывоз и утилизацию, а
-    также информацию по ним.
-
+    По указанным фильтрам возвращает заявки на поставку, вывоз и утилизацию, а также информацию по ним.
 
     **Пошаговые инструкции**
 
+    * [Заявки на поставку товаров на склад, вывоз или утилизацию](../../step-by-step/supplies.md)
 
-    * [Заявки на поставку товаров на склад, вывоз или
-    утилизацию](../../step-by-step/supplies.md)
-
-
-    {% include notitle [limit](../../_auto/method_limits/getSupplyRequests.md)
-    %}
+    {% include notitle [limit](../../_auto/method_limits/getSupplyRequests.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
     - $ref: ../components/parameters/AliasedPageToken.yaml
@@ -58,12 +50,12 @@ post:
           schema:
             $ref: ../components/schemas/GetSupplyRequestsResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

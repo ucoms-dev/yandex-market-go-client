@@ -36,24 +36,16 @@ post:
       period-duration: 1
   operationId: getRegionsCodes
   summary: Список допустимых кодов стран
-  description: >
+  description: |
     {% include notitle [access](../../_auto/method_scopes/getRegionsCodes.md) %}
 
+    Возвращает список стран с их кодами в формате :no-translate[ISO 3166-1 alpha-2].
 
-    Возвращает список стран с их кодами в формате :no-translate[ISO 3166-1
-    alpha-2].
-
-
-    Страна производства `countryCode` понадобится при продаже товаров из-за
-    рубежа для бизнеса.
-
+    Страна производства `countryCode` понадобится при продаже товаров из-за рубежа для бизнеса.
 
     **Пошаговые инструкции**
 
-
-    * [Обработка заказов от юридических
-    лиц](../../step-by-step/business-info.md)
-
+    * [Обработка заказов от юридических лиц](../../step-by-step/business-info.md)
 
     {% include notitle [limit](../../_auto/method_limits/getRegionsCodes.md) %}
   responses:
@@ -64,10 +56,10 @@ post:
           schema:
             $ref: ../components/schemas/GetRegionsCodesResponse.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

@@ -35,40 +35,24 @@ post:
           $ref: ../components/schemas/UpdateOfferContentRequest.yaml
   responses:
     '200':
-      description: >
+      description: |
         Запрос выполнен корректно, данные обработаны.
 
+        {% note warning "Ответ `200` сам по себе не значит, что переданные значения корректны" %}
 
-        {% note warning "Ответ `200` сам по себе не значит, что переданные
-        значения корректны" %}
+        Обязательно посмотрите детали ответа: `status`, а также перечень ошибок (`results.errors`) и замечаний (`results.warnings`), если они есть.
 
-
-        Обязательно посмотрите детали ответа: `status`, а также перечень ошибок
-        (`results.errors`) и замечаний (`results.warnings`), если они есть.
-
-
-        - Если хотя бы по одному товару вернулась ошибка (`results.errors`),
-        поле `status` = `ERROR`. Изменения по всем переданным товарам не будут
-        применены.
-
-        - Если ошибок нет, но хотя бы по одному товару вернулось замечание
-        (`results.warnings`), поле `status` = `OK`, и изменения будут применены.
-
+        - Если хотя бы по одному товару вернулась ошибка (`results.errors`), поле `status` = `ERROR`. Изменения по всем переданным товарам не будут применены.
+        - Если ошибок нет, но хотя бы по одному товару вернулось замечание (`results.warnings`), поле `status` = `OK`, и изменения будут применены.
 
         {% endnote %}
 
-
         Если в `status` вернулось `ERROR`, убедитесь, что:
 
-
         * все обязательные характеристики заполнены;
-
         * характеристики действительно существуют в указанных категориях;
-
         * значения соответствуют характеристикам;
-
         * ваши собственные значения имеют нужный тип данных.
-
 
         Найти проблемы помогут поля `errors` и `warnings`.
       content:
@@ -76,16 +60,16 @@ post:
           schema:
             $ref: ../components/schemas/UpdateOfferContentResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '423':
-      $ref: ../components/responses/423.yaml
+      $ref: ../components/responses/423Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml
