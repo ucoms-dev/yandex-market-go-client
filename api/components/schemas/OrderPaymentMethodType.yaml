@@ -1,9 +1,7 @@
-description: >
+description: |
   Способ оплаты заказа:
 
-
-  * Значения, если выбрана оплата при оформлении заказа (`"paymentType":
-  "PREPAID"`):
+  * Значения, если выбрана оплата при оформлении заказа (`"paymentType": "PREPAID"`):
 
     * `YANDEX` — банковской картой.
 
@@ -29,9 +27,10 @@ description: >
 
     * `DIGITAL_RUBLE` - Цифровой рубль.
 
+    * `CERTIFICATE` - Оплата сертификатом.
 
-  * Значения, если выбрана оплата при получении заказа (`"paymentType":
-  "POSTPAID"`):
+
+  * Значения, если выбрана оплата при получении заказа (`"paymentType": "POSTPAID"`):
 
     * `CARD_ON_DELIVERY` — банковской картой.
 
@@ -50,7 +49,6 @@ description: >
     * `B2B_ACCOUNT_POSTPAYMENT` — заказ оплачивает организация после доставки.
 
   * `UNKNOWN` — неизвестный тип.
-
 
   Значение по умолчанию: `CASH_ON_DELIVERY`.
 type: string
@@ -75,4 +73,5 @@ enum:
   - BNPL_TBYB
   - BNPL_TBC
   - DIGITAL_RUBLE
+  - CERTIFICATE
   - UNKNOWN

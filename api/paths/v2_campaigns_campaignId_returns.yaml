@@ -89,10 +89,8 @@ get:
       required: false
       schema:
         $ref: ../components/schemas/ReturnType.yaml
-    - description: >
-        Начальная дата для фильтрации невыкупов или возвратов по дате
-        обновления.
-
+    - description: |
+        Начальная дата для фильтрации невыкупов или возвратов по дате обновления.
 
         Формат: `ГГГГ-ММ-ДД`.
       in: query
@@ -113,48 +111,6 @@ get:
       schema:
         type: string
         format: date
-    - description: >
-        {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-
-
-        Вместо него используйте `fromDate`.
-
-
-        {% endnote %}
-
-
-        Начальная дата для фильтрации невыкупов или возвратов по дате
-        обновления.
-      deprecated: true
-      x-deprecation-config:
-        shutdown-date: '2026-10-12'
-        replacement-field: fromDate
-      in: query
-      name: from_date
-      required: false
-      example: '2022-10-31'
-      schema:
-        type: string
-        format: date
-    - description: |
-        {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-
-        Вместо него используйте `toDate`.
-
-        {% endnote %}
-
-        Конечная дата для фильтрации невыкупов или возвратов по дате обновления.
-      deprecated: true
-      x-deprecation-config:
-        shutdown-date: '2026-10-12'
-        replacement-field: toDate
-      in: query
-      name: to_date
-      required: false
-      example: '2022-11-30'
-      schema:
-        type: string
-        format: date
   responses:
     '200':
       description: Постраничные невыкупы или возвраты магазина.
@@ -163,14 +119,14 @@ get:
           schema:
             $ref: ../components/schemas/GetReturnsResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

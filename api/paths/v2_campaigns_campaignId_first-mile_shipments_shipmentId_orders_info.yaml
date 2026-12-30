@@ -22,17 +22,12 @@ get:
       period-duration: 1
   operationId: getShipmentOrdersInfo
   summary: Получение информации о возможности печати ярлыков
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/getShipmentOrdersInfo.md) %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/getShipmentOrdersInfo.md) %}
 
+    Возвращает информацию о возможности печати ярлыков-наклеек для заказов в отгрузке.
 
-    Возвращает информацию о возможности печати ярлыков-наклеек для заказов в
-    отгрузке.
-
-
-    {% include notitle
-    [limit](../../_auto/method_limits/getShipmentOrdersInfo.md) %}
+    {% include notitle [limit](../../_auto/method_limits/getShipmentOrdersInfo.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
     - $ref: ../components/parameters/ShipmentId-3.yaml
@@ -44,14 +39,14 @@ get:
           schema:
             $ref: ../components/schemas/GetShipmentOrdersInfoResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml
