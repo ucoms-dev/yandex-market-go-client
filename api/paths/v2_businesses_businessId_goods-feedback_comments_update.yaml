@@ -24,47 +24,30 @@ post:
       period-duration: 1
   operationId: updateGoodsFeedbackComment
   summary: Добавление нового или изменение созданного комментария
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/updateGoodsFeedbackComment.md) %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/updateGoodsFeedbackComment.md) %}
 
+    Добавляет новый комментарий магазина или изменяет комментарий, который магазин оставлял ранее.
 
-    Добавляет новый комментарий магазина или изменяет комментарий, который
-    магазин оставлял ранее.
-
-
-    Для создания комментария к отзыву передайте только идентификатор отзыва
-    `feedbackId`.
-
+    Для создания комментария к отзыву передайте только идентификатор отзыва `feedbackId`.
 
     Чтобы добавить комментарий к другому комментарию, передайте:
 
-
     * `feedbackId` — идентификатор отзыва;
-
     * `comment.parentId` — идентификатор родительского комментария.
-
 
     Чтобы изменить комментарий, передайте:
 
-
     * `feedbackId`— идентификатор отзыва;
-
     * `comment.id` — идентификатор комментария, который нужно изменить.
 
-
-    Если передать одновременно `comment.parentId` и `comment.id`, будет изменен
-    существующий комментарий.
-
+    Если передать одновременно `comment.parentId` и `comment.id`, будет изменен существующий комментарий.
 
     **Пошаговые инструкции**
 
-
     * [Отзывы о товарах](../../step-by-step/goods-feedback.md)
 
-
-    {% include notitle
-    [limit](../../_auto/method_limits/updateGoodsFeedbackComment.md) %}
+    {% include notitle [limit](../../_auto/method_limits/updateGoodsFeedbackComment.md) %}
   parameters:
     - $ref: ../components/parameters/BusinessId.yaml
     - $ref: ../components/parameters/SourceType.yaml
@@ -82,20 +65,19 @@ post:
           schema:
             $ref: ../components/schemas/UpdateGoodsFeedbackCommentResponse.yaml
     '400':
-      description: >
-        Запрос содержит неправильные данные. [Подробнее об ошибках при работе с
-        отзывами о товарах](../../concepts/error-codes#feedback)
+      description: |
+        Запрос содержит неправильные данные. [Подробнее об ошибках при работе с отзывами о товарах](../../concepts/error-codes#feedback)
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/ApiClientDataErrorResponse.yaml
+            $ref: ../components/schemas/ApiTypedClientDataErrorResponse.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

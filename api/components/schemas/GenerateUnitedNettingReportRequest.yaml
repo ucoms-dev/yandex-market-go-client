@@ -1,42 +1,11 @@
-description: >
-  Данные, необходимые для генерации отчета: идентификатор кампании, период, за
-  который нужен отчет, а также фильтры.
+description: |
+  Данные, необходимые для генерации отчета: идентификатор кампании, период, за который нужен отчет, а также фильтры.
 type: object
 required:
   - businessId
 properties:
   businessId:
-    $ref: ./BusinessId.yaml
-  dateTimeFrom:
-    description: |
-      {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-
-      Вместо него используйте `dateFrom`.
-
-      {% endnote %}
-
-      Начало периода, включительно.
-    format: date-time
-    type: string
-    deprecated: true
-    x-deprecation-config:
-      shutdown-date: '2026-10-12'
-      replacement-field: dateFrom
-  dateTimeTo:
-    description: |
-      {% note warning "Параметр устарел и будет отключен 12.10.2026." %}
-
-      Вместо него используйте `dateTo`.
-
-      {% endnote %}
-
-      Конец периода, включительно. Максимальный период — 3 месяца.
-    format: date-time
-    type: string
-    deprecated: true
-    x-deprecation-config:
-      shutdown-date: '2026-10-12'
-      replacement-field: dateTo
+    $ref: ./AuthorizationBusinessId.yaml
   dateFrom:
     $ref: ./PeriodDateFrom.yaml
   dateTo:

@@ -24,36 +24,24 @@ post:
       period-duration: 1
   operationId: deleteCampaignOffers
   summary: Удаление товаров из ассортимента магазина
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/deleteCampaignOffers.md) %}
-
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/deleteCampaignOffers.md) %}
 
     Удаляет заданные товары из заданного магазина.
 
-
     {% note warning "Запрос удаляет товары из конкретного магазина" %}
 
-
-    На продажи в других магазинах и на наличие товара в общем каталоге он не
-    влияет.
-
+    На продажи в других магазинах и на наличие товара в общем каталоге он не влияет.
 
     {% endnote %}
 
-
     Товар не получится удалить, если он хранится на складах Маркета.
-
 
     **Пошаговые инструкции**
 
+    * [Удаление товаров из каталога](../../step-by-step/assortment-add-goods.md#deletion)
 
-    * [Удаление товаров из
-    каталога](../../step-by-step/assortment-add-goods.md#deletion)
-
-
-    {% include notitle
-    [limit](../../_auto/method_limits/deleteCampaignOffers.md) %}
+    {% include notitle [limit](../../_auto/method_limits/deleteCampaignOffers.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
   requestBody:
@@ -64,24 +52,22 @@ post:
           $ref: ../components/schemas/DeleteCampaignOffersRequest.yaml
   responses:
     '200':
-      description: >-
-        Если удалось удалить не все товары, с ответом 200 вернется список тех,
-        что были в запросе, но остались в магазине.
+      description: Если удалось удалить не все товары, с ответом 200 вернется список тех, что были в запросе, но остались в магазине.
       content:
         application/json:
           schema:
             $ref: ../components/schemas/DeleteCampaignOffersResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '423':
-      $ref: ../components/responses/423.yaml
+      $ref: ../components/responses/423Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

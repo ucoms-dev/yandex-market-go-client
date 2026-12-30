@@ -23,25 +23,18 @@ post:
       period-duration: 1
   operationId: deleteHiddenOffers
   summary: Возобновление показа товаров
-  description: >
-    {% include notitle [access](../../_auto/method_scopes/deleteHiddenOffers.md)
-    %}
-
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/deleteHiddenOffers.md) %}
 
     Возобновляет показ скрытых вами товаров магазина на Маркете.
 
-
     {% note info "Данные в каталоге обновляются не мгновенно" %}
-
 
     Это занимает до нескольких минут.
 
-
     {% endnote %}
 
-
-    {% include notitle [limit](../../_auto/method_limits/deleteHiddenOffers.md)
-    %}
+    {% include notitle [limit](../../_auto/method_limits/deleteHiddenOffers.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
   requestBody:
@@ -59,16 +52,16 @@ post:
           schema:
             $ref: ../components/schemas/EmptyApiResponse.yaml
     '400':
-      $ref: ../components/responses/400.yaml
+      $ref: ../components/responses/400Typed.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '423':
-      $ref: ../components/responses/423.yaml
+      $ref: ../components/responses/423Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml

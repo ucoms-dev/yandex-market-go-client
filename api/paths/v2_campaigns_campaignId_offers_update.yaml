@@ -24,24 +24,16 @@ post:
       period-duration: 1
   operationId: updateCampaignOffers
   summary: Изменение условий продажи товаров в магазине
-  description: >
-    {% include notitle
-    [access](../../_auto/method_scopes/updateCampaignOffers.md) %}
+  description: |
+    {% include notitle [access](../../_auto/method_scopes/updateCampaignOffers.md) %}
 
-
-    Изменяет параметры размещения товаров в конкретном магазине: доступность
-    товара и применяемый НДС.
-
+    Изменяет параметры размещения товаров в конкретном магазине: доступность товара и применяемый НДС.
 
     **Пошаговые инструкции**
 
+    * [Добавить новые товары в каталог](../../step-by-step/assortment-add-goods.md#add)
 
-    * [Добавить новые товары в
-    каталог](../../step-by-step/assortment-add-goods.md#add)
-
-
-    {% include notitle
-    [limit](../../_auto/method_limits/updateCampaignOffers.md) %}
+    {% include notitle [limit](../../_auto/method_limits/updateCampaignOffers.md) %}
   parameters:
     - $ref: ../components/parameters/CampaignId.yaml
   requestBody:
@@ -52,30 +44,27 @@ post:
           $ref: ../components/schemas/UpdateCampaignOffersRequest.yaml
   responses:
     '200':
-      description: >-
-        Ответ `200` обозначает, что новые параметры получены Маркетом и скоро
-        вступят в силу.
+      description: Ответ `200` обозначает, что новые параметры получены Маркетом и скоро вступят в силу.
       content:
         application/json:
           schema:
             $ref: ../components/schemas/EmptyApiResponse.yaml
     '400':
-      description: >
-        Запрос содержит неправильные данные. [Подробнее об ошибках при работе с
-        ценами](../../concepts/error-codes#prices)
+      description: |
+        Запрос содержит неправильные данные. [Подробнее об ошибках при работе с ценами](../../concepts/error-codes#prices)
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/ApiClientDataErrorResponse.yaml
+            $ref: ../components/schemas/ApiTypedClientDataErrorResponse.yaml
     '401':
-      $ref: ../components/responses/401.yaml
+      $ref: ../components/responses/401Typed.yaml
     '403':
-      $ref: ../components/responses/403.yaml
+      $ref: ../components/responses/403Typed.yaml
     '404':
-      $ref: ../components/responses/404.yaml
+      $ref: ../components/responses/404Typed.yaml
     '420':
-      $ref: ../components/responses/420.yaml
+      $ref: ../components/responses/420Typed.yaml
     '423':
-      $ref: ../components/responses/423.yaml
+      $ref: ../components/responses/423Typed.yaml
     '500':
-      $ref: ../components/responses/500.yaml
+      $ref: ../components/responses/500Typed.yaml
